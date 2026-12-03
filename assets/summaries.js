@@ -13,7 +13,7 @@ const COURSES = [
         pdf: "_pdf/Python Summary - 08.2024.pdf",
         cover: "assets/covers/python.webp",
         status: "available",          // "available" | "soon"
-        pages: 37,
+        pages: 36,
         size: "5.4 MB",
         updated: "2024-08-01"         // YYYY-MM-DD
       },
