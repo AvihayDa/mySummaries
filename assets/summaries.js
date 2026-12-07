@@ -14,7 +14,7 @@ const COURSES = [
         cover: "assets/covers/python.webp",
         status: "available",          // "available" | "soon"
         pages: 39,
-        size: "417 KB",
+        size: "418 KB",
         updated: "2026-12-07"         // YYYY-MM-DD
       },
       {
