@@ -10,12 +10,12 @@ const COURSES = [
       {
         title: "שפת Python",
         description: "כל חומר ה-Python של הקורס, מיסודות השפה ועד התחביר המתקדם, עם דוגמאות קוד צבעוניות.",
-        pdf: "_pdf/Python Summary - 08.2024.pdf",
+        pdf: "_pdf/Python Summary - 12.2026.pdf",
         cover: "assets/covers/python.webp",
         status: "available",          // "available" | "soon"
-        pages: 36,
-        size: "5.4 MB",
-        updated: "2024-08-01"         // YYYY-MM-DD
+        pages: 39,
+        size: "417 KB",
+        updated: "2026-12-07"         // YYYY-MM-DD
       },
       {
         title: "שפת C++",

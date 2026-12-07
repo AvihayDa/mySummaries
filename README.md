@@ -2,7 +2,7 @@
 
 🌐 Site: <https://avihayda.github.io/mySummaries/>
 
- - [Python Summary - סיכום שפת פייתון](https://github.com/AvihayDa/mySummaries/blob/main/_pdf/Python%20Summary%20-%2008.2024.pdf)
+ - [Python Summary - סיכום שפת פייתון](https://github.com/AvihayDa/mySummaries/blob/main/_pdf/Python%20Summary%20-%2012.2026.pdf)
 
 ---
 
