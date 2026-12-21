@@ -8,6 +8,7 @@ const COURSES = [
     title: "מבוא לתכנות מערכות (מת״מ)",
     booklets: [
       {
+        id: "python",                 // short name used in the visit statistics
         title: "שפת Python",
         description: "כל חומר ה-Python של הקורס, מיסודות השפה ועד התחביר המתקדם, עם דוגמאות קוד צבעוניות.",
         pdf: "_pdf/Python Summary - 12.2026.pdf",
@@ -18,6 +19,7 @@ const COURSES = [
         updated: "2026-12-07"         // YYYY-MM-DD
       },
       {
+        id: "cpp",
         title: "שפת C++",
         description: "כל חומר ה-C++ של הקורס, ממחלקות ותבניות ועד STL ומצביעים חכמים.",
         pdf: "",
@@ -64,8 +66,8 @@ const COURSES = [
     const actions = soon
       ? '<p class="card__later">החוברת תעלה לכאן ברגע שתהיה מוכנה.</p>'
       : `<div class="card__actions">
-           <a class="btn btn--primary" href="${url(b.pdf)}" target="_blank" rel="noopener">${icon.eye}<span>צפייה</span></a>
-           <a class="btn btn--ghost" href="${url(b.pdf)}" download="${esc(fileName(b.pdf))}">${icon.down}<span>הורדה</span>${b.size ? `<small dir="ltr">${esc(b.size)}</small>` : ""}</a>
+           <a class="btn btn--primary" href="${url(b.pdf)}" target="_blank" rel="noopener" data-stat="${esc(b.id)}-view">${icon.eye}<span>צפייה</span></a>
+           <a class="btn btn--ghost" href="${url(b.pdf)}" download="${esc(fileName(b.pdf))}" data-stat="${esc(b.id)}-download">${icon.down}<span>הורדה</span>${b.size ? `<small dir="ltr">${esc(b.size)}</small>` : ""}</a>
          </div>`;
     return `
       <article class="card${soon ? " card--soon" : ""}">
@@ -94,6 +96,14 @@ const COURSES = [
       </header>
       <div class="cards">${c.booklets.map(card).join("")}</div>
     </section>`).join("");
+
+  // Count clicks on "view" / "download" in GoatCounter (private dashboard, no cookies).
+  root.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-stat]");
+    if (a && window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: a.dataset.stat, title: a.dataset.stat, event: true });
+    }
+  });
 
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
